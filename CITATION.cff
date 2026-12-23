@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Green's Open Problem 44 (Sub-Square-Root Large Sieve Variant) and Asymptotic Existence of Weighing Matrices in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-23
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Ben Green Open Problems
+  - large sieve inequality
+  - residue sieve
+  - weighing matrices
+  - Geramita-Seberry conjecture
+  - Eades theorem
+  - projective plane
+  - Lagrange four-square theorem
