@@ -11,10 +11,9 @@ public meta import Lean.Util.CollectAxioms
 # Compile-Time Specification, Axiom, and Declaration-Skeleton Audit (`Audit.lean`)
 
 Verifies at elaboration time that:
-1. Both public theorems in `Solution.lean`
-   (`Green44.green_44.variants.less_than_sqrt` and
-   `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic`) depend strictly on standard Lean
-   axioms inside `{propext, Classical.choice, Quot.sound}` (`0` custom or unpermitted axioms).
+1. The public theorem `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic` in
+   `Solution.lean` depends strictly on standard Lean axioms inside
+   `{propext, Classical.choice, Quot.sound}` (`0` custom or unpermitted axioms).
 2. Every declaration segment in `Challenge.lean` from `@[expose] public section` through the end of
    the file appears byte-for-byte verbatim and in exact order inside `Solution.lean`.
 -/
@@ -25,7 +24,6 @@ open Lean Elab Command
 
 run_cmd do
   let targets : List Name := [
-    ``Green44.green_44.variants.less_than_sqrt,
     ``WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
@@ -43,8 +41,8 @@ run_cmd do
   match (chalSrc.splitOn startTag).drop 1, (solSrc.splitOn startTag).drop 1 with
   | [cBody], [sBody] =>
     let stubs := cBody.splitOn stubSep
-    if stubs.length != 3 then
-      throwError m!"Expected 2 challenge theorems (3 segments), found {stubs.length} segments"
+    if stubs.length != 2 then
+      throwError m!"Expected 1 challenge theorem (2 segments), found {stubs.length} segments"
     let mut cursor := sBody
     for idx in [:stubs.length] do
       let seg := stubs[idx]!
@@ -66,7 +64,5 @@ run_cmd do
   | _, _ =>
     throwError "Expected single `@[expose] public section` block in Challenge.lean and Solution.lean"
 
-#check Green44.green_44.variants.less_than_sqrt
 #check WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic
-#print axioms Green44.green_44.variants.less_than_sqrt
 #print axioms WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic

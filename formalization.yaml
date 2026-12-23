@@ -1,23 +1,20 @@
 version: v0.4
 project:
-  name: "Green's Open Problem 44 (Sub-Square-Root Large Sieve Variant) and Asymptotic Existence of Weighing Matrices"
+  name: "Asymptotic Existence of Weighing Matrices (Eades 1976 / Geramita-Seberry Theorem 7.17)"
   description: >-
-    Unconditional Lean 4.36.0 stock-Mathlib formalization of two solved research theorems from
-    google-deepmind/formal-conjectures (commit e59248cf36535a88c7294aab38b7e07d6efa4d07):
-    (1) Green44.green_44.variants.less_than_sqrt (FormalConjectures/GreensOpenProblems/44.lean),
-    proving via a purely finite discrete Fejér-kernel Large Sieve inequality and ZMod (p i)
-    character Parseval lower bound that sieving [1, N] by removing floor(p_i / 2) residue classes
-    modulo 1000 distinct primes p_0 < p_1 < ... < p_999 with (p 999)^2 < N leaves a set of size at
-    most N / 10; and (2) WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic
-    (FormalConjectures/Wikipedia/WeighingMatrix.lean, Eades 1976 / Geramita-Seberry 1979 Theorem 7.17),
-    proving that for every fixed weight w, a weighing matrix W(4m, w) over {-1, 0, 1} exists for
-    all sufficiently large m. The weighing matrix proof constructs power-of-two orders W(4 * 2^w, w)
-    via skew-bordered doubling, symmetric odd-order prime-square matrices W(p^2 + p + 1, p^2) via
-    the Fano-complement circulant (p = 2) and canonical echelon PG(2, p) Legendre dot-product
-    matrices (odd prime p), arbitrary odd-order square weights W(q_s, s^2) via tensor induction,
-    odd-multiple orders W(4q, w) (q odd) via Lagrange's Four-Square Theorem and a 4x4 commuting
-    quaternion array, and covers all m >= 2^w * q by Bézout coprime block-diagonal closure, with
-    0 placeholders, 0 custom axioms, and 0 native_decide.
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of the asymptotic existence theorem for
+    weighing matrices, matching WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic
+    (FormalConjectures/Wikipedia/WeighingMatrix.lean, Eades 1976 / Geramita-Seberry 1979 Theorem 7.17)
+    in google-deepmind/formal-conjectures (commit e59248cf36535a88c7294aab38b7e07d6efa4d07)
+    character-for-character: for every fixed weight w, a weighing matrix W(4m, w) over {-1, 0, 1}
+    satisfying W * W^T = w * I_{4m} exists for all sufficiently large m. WeighingMatrixProofs.lean
+    constructs power-of-two orders W(4 * 2^w, w) via skew-bordered doubling, symmetric odd-order
+    prime-square matrices W(p^2 + p + 1, p^2) via the Fano-complement circulant (p = 2) and
+    canonical echelon PG(2, p) Legendre quadratic-character dot-product matrices (odd prime p),
+    arbitrary odd-order square weights W(q_s, s^2) via tensor induction along Nat.minFac,
+    odd-multiple orders W(4q, w) (q odd) via Lagrange's Four-Square Theorem (Nat.sum_four_squares)
+    and a 4x4 commuting quaternion block array, and covers all m >= 2^w * q by Bézout coprime
+    block-diagonal closure, with 0 placeholders, 0 custom axioms, and 0 native_decide.
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -25,25 +22,11 @@ project:
   - Tyler Wildberger
 classification:
   arxiv:
-  - math.NT
   - math.CO
   msc2020:
-  - '11N35'
-  - '11N36'
   - '05B20'
   - '68V20'
 sources:
-- title: "100 Open Problems"
-  authors:
-  - Ben Green
-  type: paper
-  relationship: formalizes
-  id: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
-  location: "Problem 44 (sub-square-root large-sieve regime p_1000 < N^(1/2))"
-  note: >-
-    Poses Open Problem 44 on sieving [1, N] by half the residue classes modulo 1000 primes and
-    notes that when all 1000 primes satisfy p_i < N^(1/2), the Large Sieve yields remaining size
-    at most N / 10.
 - title: "Some asymptotic existence results for orthogonal designs"
   authors:
   - Peter Eades
@@ -69,12 +52,11 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e59248cf36535a88c7294aab38b7e07d6efa4d07
   relationship: aligns_with
   note: >-
-    Aligns character-for-character with FormalConjectures/GreensOpenProblems/44.lean and
-    FormalConjectures/Wikipedia/WeighingMatrix.lean at google-deepmind/formal-conjectures
-    commit e59248cf36535a88c7294aab38b7e07d6efa4d07.
+    Aligns character-for-character with FormalConjectures/Wikipedia/WeighingMatrix.lean at
+    google-deepmind/formal-conjectures commit e59248cf36535a88c7294aab38b7e07d6efa4d07.
 status:
   scope: >-
-    Complete unconditional Lean 4.36.0 proofs of Green44.green_44.variants.less_than_sqrt and
+    Complete unconditional Lean 4.36.0 proof of
     WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic over stock Mathlib v4.36.0
     (0 placeholders, 0 custom axioms, 0 native_decide).
   sorry_count: 0
@@ -90,9 +72,11 @@ automation:
     - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
-      declaration-skeleton parity check, Challenge/Solution constant parity verifier, M5 Max
-      4-worker computational discovery sweep, and external leanchecker --fresh Solution replay.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) designed,
+      drafted, and iteratively debugged WeighingMatrixProofs.lean, ran the companion Python
+      computational verification sweep up to weight w = 40, and executed compile-time Audit.lean
+      axiom and declaration-skeleton parity checks, Challenge/Solution constant AST parity
+      verification, and external leanchecker --fresh Solution replay.
 fidelity:
   divergences: []
 review:
@@ -104,17 +88,8 @@ review:
   reviewers:
   - Tyler Wildberger
 alignment:
-  namespace: Green44
+  namespace: WeighingMatrix
   statements:
-  - source: "Ben Green (2024), 100 Open Problems, Problem 44 (p_1000^2 < N large-sieve variant)"
-    lean: Green44.green_44.variants.less_than_sqrt
-    module: Solution
-    status: proved
-    note: >-
-      Proved via a purely finite discrete Fejér geometric-sum Large Sieve upper bound
-      (8 * N * remaining.card) combined with single-prime ZMod (p i) character Parseval and
-      Cauchy-Schwarz lower bounds ((1/3) * remaining.card^2 per prime across 1000 primes,
-      yielding 1000 * remaining.card <= 24 * N).
   - source: "Eades (1976) / Geramita-Seberry (1979) Theorem 7.17: asymptotic existence of weighing matrices W(4m, w)"
     lean: WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic
     module: Solution
@@ -125,4 +100,4 @@ alignment:
       Fano-complement circulant (p = 2) and echelon PG(2, p) Legendre dot-product matrices (odd
       prime p), odd-multiple W(4 * q(w), w) via Nat.sum_four_squares and a 4x4 commuting
       quaternion array, and Bézout coprime direct-sum closure.
-acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Ben Green, Paul Erdős, Peter Eades, Anthony V. Geramita, and Jennifer Seberry.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Peter Eades, Anthony V. Geramita, and Jennifer Seberry.

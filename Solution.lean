@@ -6,39 +6,17 @@ module
 
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Matrix.Basic
-public import Mathlib.Data.Nat.Prime.Defs
-public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs
-public import Mathlib.Order.Interval.Finset.Nat
-import Green44Proofs
 import WeighingMatrixProofs
 
 /-!
-# Green's Open Problem 44 (Sub-Square-Root Variant) & Asymptotic Weighing Matrices: Solution (`Solution.lean`)
+# Asymptotic Existence of Weighing Matrices: Solution (`Solution.lean`)
 
 Matches `Challenge.lean` declaration-for-declaration and discharges
-`Green44.green_44.variants.less_than_sqrt` via `Green44Proofs` and
 `WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic` via `WeighingMatrixProofs`.
 -/
 
 @[expose] public section
-
-namespace Green44
-
-open scoped Nat
-
-/-- The answer is affirmative if the primes are all less than $N^{1/2}$, by the large sieve. [Gr24] -/
-theorem green_44.variants.less_than_sqrt :
-    ∀ (N : ℕ) (p : Fin 1000 → ℕ) (A : (i : Fin 1000) → Finset (ZMod (p i))),
-      let remaining := (Finset.Icc 1 N).filter (fun x => ∀ i, (x : ZMod (p i)) ∉ A i)
-      (∀ i, (p i).Prime) →
-      StrictMono p →
-      (p 999) ^ 2 < N →
-      (∀ i, (A i).card = (p i) / 2) →
-      10 * remaining.card ≤ N := by
-  exact Green44Proofs.less_than_sqrt_proof
-
-end Green44
 
 namespace WeighingMatrix
 
